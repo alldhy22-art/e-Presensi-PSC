@@ -36,6 +36,8 @@
 
     .hidden { display: none !important; }
     .tabular { font-variant-numeric: tabular-nums; }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 
     /* ===== LOGIN SCREEN ===== */
     #screenLogin {
@@ -72,15 +74,15 @@
     .login-card h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
     .login-card p { margin: 4px 0 18px; color: var(--text-muted); font-size: 12px; }
 
-    label { display: block; text-align: left; font-size: 12px; color: var(--text-muted); margin: 12px 0 4px; font-weight: 600; }
+    label { display: block; text-align: left; font-size: 12px; color: var(--text-muted); margin: 10px 0 4px; font-weight: 600; }
     input, select, textarea {
       width: 100%;
       background: #081526;
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-family: inherit;
       outline: none;
     }
@@ -90,27 +92,28 @@
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
+      padding: 11px 15px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff;
       background: var(--accent-red);
       cursor: pointer;
-      margin-top: 14px;
+      margin-top: 12px;
       transition: transform 0.1s, opacity 0.2s;
     }
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); }
     .btn-green { background: var(--accent-green); color: #052e16; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; margin-top: 0; border-radius: 8px; }
 
-    /* ===== APP SHELL (WEB SIDEBAR + MOBILE BOTTOM NAV) ===== */
+    /* ===== APP SHELL ===== */
     #screenApp {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 245px minmax(0, 1fr);
     }
-    /* SIDEBAR DESKTOP */
     .sidebar {
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
@@ -121,8 +124,9 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      overflow-y: auto;
     }
-    .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 0 6px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 0 6px; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 10px;
       background: var(--accent-red); color: #fff;
@@ -132,13 +136,21 @@
     .brand-title { font-size: 14px; font-weight: 800; line-height: 1.15; }
     .brand-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 0.5px; }
 
-    .nav-list { display: flex; flex-direction: column; gap: 6px; }
+    .nav-section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      padding: 10px 12px 4px;
+      font-weight: 700;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
     .nav-btn {
       width: 100%;
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 600;
@@ -151,15 +163,13 @@
     .nav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
     .nav-btn.active { background: rgba(56, 189, 248, 0.14); color: var(--accent-blue); }
 
-    /* MAIN CONTENT */
     .main-area {
       padding: 20px 20px 96px;
-      max-width: 960px;
+      max-width: 1020px;
       width: 100%;
       margin: 0 auto;
     }
 
-    /* HEADER TOP */
     .app-topbar {
       display: flex;
       justify-content: space-between;
@@ -170,7 +180,6 @@
     }
     .topbar-brand-mobile { display: none; align-items: center; gap: 10px; }
 
-    /* HERO PROFILE CARD (SESUAI GAMBAR) */
     .hero-profile {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -222,18 +231,12 @@
       color: #bbf7d0;
     }
 
-    /* JAM DIGITAL BESAR */
     .clock-center { text-align: center; margin: 14px 0 18px; }
     .clock-time { font-size: clamp(40px, 7vw, 56px); font-weight: 800; letter-spacing: 1px; line-height: 1; }
     .clock-time span { font-size: 16px; color: var(--text-muted); font-weight: 600; margin-left: 4px; }
     .clock-date { color: var(--text-muted); font-size: 13px; margin-top: 6px; }
 
-    /* TOMBOL AKSI UTAMA LINGKARAN (ACTION-FIRST) */
-    .action-ring-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 22px 0 26px;
-    }
+    .action-ring-wrap { display: flex; justify-content: center; margin: 22px 0 26px; }
     .action-ring-outer {
       width: 210px; height: 210px;
       border-radius: 50%;
@@ -241,11 +244,8 @@
       background: radial-gradient(circle, rgba(239, 68, 68, 0.25) 0%, rgba(239, 68, 68, 0.05) 70%);
       border: 3px solid var(--accent-red);
       box-shadow: 0 0 38px var(--accent-red-glow), inset 0 0 20px rgba(239, 68, 68, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.15s;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.15s;
     }
     .action-ring-outer:active { transform: scale(0.95); }
     .action-ring-outer.mode-pulang {
@@ -256,18 +256,13 @@
       width: 100%; height: 100%;
       border-radius: 50%;
       background: linear-gradient(180deg, #162a45 0%, #0b192c 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 14px;
     }
     .ring-icon { font-size: 32px; margin-bottom: 6px; }
     .ring-title { font-size: 16px; font-weight: 800; letter-spacing: 0.4px; }
     .ring-sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 
-    /* GRID 4 MENU CEPAT (SESUAI GAMBAR) */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -288,7 +283,6 @@
     .quick-title { font-size: 13px; font-weight: 700; color: var(--text-main); }
     .quick-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* PANEL KONTEN */
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -298,10 +292,38 @@
     }
     .panel h2 { margin: 0 0 12px; font-size: 17px; }
 
+    .fleet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .fleet-box {
+      background: #081526;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+    .fleet-box strong { display: block; color: var(--accent-blue); font-size: 12px; }
+
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
     th { color: var(--accent-blue); font-weight: 700; white-space: nowrap; }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-blue);
+    }
+    .pill.ok { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .pill.bad { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
 
     .msg {
       padding: 10px 12px;
@@ -312,7 +334,6 @@
     .msg.ok { background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.35); color: #bbf7d0; }
     .msg.err { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #fecaca; }
 
-    /* BOTTOM NAV MOBILE (5 MENU PERSIS GAMBAR) */
     .bottom-nav {
       display: none;
       position: fixed;
@@ -346,6 +367,7 @@
       .topbar-brand-mobile { display: flex; }
       .bottom-nav { display: flex; }
       .main-area { padding: 14px 14px 96px; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -381,13 +403,20 @@
           </div>
         </div>
         <nav class="nav-list">
+          <div class="nav-section-label">Menu Utama</div>
           <button class="nav-btn active" data-tab="beranda" onclick="gantiTab('beranda')">🏠 Beranda</button>
           <button class="nav-btn" data-tab="operan" onclick="gantiTab('operan')">⇄ Operan Shift</button>
           <button class="nav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')">🕒 Jadwal Shift</button>
           <button class="nav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')">📋 Riwayat Presensi</button>
           <button class="nav-btn" data-tab="pengajuan" onclick="gantiTab('pengajuan')">📝 Pengajuan Cuti / Izin</button>
           <button class="nav-btn" data-tab="profil" onclick="gantiTab('profil')">👤 Profil</button>
-          <button id="sideAdminBtn" class="nav-btn hidden" data-tab="admin" onclick="gantiTab('admin')">🛡️ Panel Admin</button>
+
+          <div id="adminNavGroup" class="hidden">
+            <div class="nav-section-label">Administrator</div>
+            <button class="nav-btn" data-tab="admin-petugas" onclick="gantiTab('admin-petugas')">👥 Kelola Petugas</button>
+            <button class="nav-btn" data-tab="admin-jadwal" onclick="gantiTab('admin-jadwal')">📅 Kelola Jadwal</button>
+            <button class="nav-btn" data-tab="admin-rekap" onclick="gantiTab('admin-rekap')">📊 Rekap &amp; Approval</button>
+          </div>
         </nav>
       </div>
       <button class="btn btn-secondary" onclick="logout()">↪ Keluar</button>
@@ -406,8 +435,8 @@
         <div id="badgeRoleTop" class="badge-shift">STANDBY</div>
       </div>
 
-      <!-- TAB 1: BERANDA (ACTION-FIRST) -->
-      <div id="tab-beranda">
+      <!-- TAB 1: BERANDA -->
+      <div id="tab-beranda" class="page-tab">
         <div class="hero-profile">
           <img id="heroAvatar" class="avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%2313253d'/><text x='32' y='40' fill='%2338bdf8' font-size='22' text-anchor='middle' font-family='sans-serif'>PSC</text></svg>" alt="Foto">
           <div style="min-width:0;">
@@ -442,63 +471,80 @@
         <div class="quick-grid">
           <div class="quick-card" onclick="gantiTab('operan')">
             <span class="quick-icon">🚑</span>
-            <div class="quick-title">Ambulans &amp; Alat</div>
-            <div class="quick-sub">Cek Unit &amp; Operan</div>
+            <div class="quick-title">Ambulans &amp; Operan</div>
+            <div class="quick-sub">Cek 5 Unit &amp; Serah Terima</div>
           </div>
           <div class="quick-card" onclick="gantiTab('riwayat')">
             <span class="quick-icon">📅</span>
             <div class="quick-title">Riwayat Presensi</div>
-            <div class="quick-sub">Log Absen</div>
+            <div class="quick-sub">Log Absen Harian</div>
           </div>
           <div class="quick-card" onclick="gantiTab('jadwal')">
             <span class="quick-icon">🕒</span>
             <div class="quick-title">Jadwal Shift</div>
-            <div class="quick-sub">Rotasi Tim</div>
+            <div class="quick-sub">Rotasi Tim &amp; Jam Kerja</div>
           </div>
           <div class="quick-card" onclick="gantiTab('pengajuan')">
             <span class="quick-icon">📄</span>
             <div class="quick-title">Pengajuan Cuti / Izin</div>
-            <div class="quick-sub">Izin &amp; Tugas</div>
+            <div class="quick-sub">Cuti, Sakit &amp; Dinas Luar</div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: OPERAN SHIFT & CEK AMBULANS -->
-      <div id="tab-operan" class="hidden">
+      <!-- TAB 2: OPERAN SHIFT & CEK 5 UNIT AMBULANS -->
+      <div id="tab-operan" class="page-tab hidden">
         <div class="panel">
           <h2>🚑 Operan Shift &amp; Cek 5 Unit Ambulans</h2>
           <form id="formOperan">
-            <label>Shift yang Diserahkan</label>
-            <select id="opShift">
-              <option value="PAGI">PAGI</option>
-              <option value="SIANG">SIANG / SORE</option>
-              <option value="MALAM">MALAM</option>
-            </select>
-            <label>Petugas Penerima Tugas</label>
-            <input id="opPenerima" placeholder="Nama petugas penerima" required>
-            <label>Kondisi Ambulans &amp; Alat Medis</label>
-            <textarea id="opAmbulans" rows="3" placeholder="Contoh: AMB-01 BBM Full, Fisik Baik, Sirine Normal..." required></textarea>
-            <label>Alat Komunikasi / HT</label>
-            <input id="opKomunikasi" value="Berfungsi Normal" required>
+            <div class="row-2">
+              <div>
+                <label>Shift yang Diserahkan</label>
+                <select id="opShift">
+                  <option value="PAGI">PAGI</option>
+                  <option value="SIANG">SIANG / SORE</option>
+                  <option value="MALAM">MALAM</option>
+                </select>
+              </div>
+              <div>
+                <label>Petugas Penerima Tugas</label>
+                <input id="opPenerima" placeholder="Nama petugas penerima" required>
+              </div>
+            </div>
+
+            <label>Kondisi 5 Unit Ambulans</label>
+            <div id="fleetChecklist" class="fleet-grid"></div>
+
+            <div class="row-3">
+              <div><label>Jumlah Panggilan</label><input id="opPanggilan" type="number" min="0" value="0"></div>
+              <div><label>Jumlah Kasus</label><input id="opKasus" type="number" min="0" value="0"></div>
+              <div><label>Jumlah Rujukan</label><input id="opRujukan" type="number" min="0" value="0"></div>
+            </div>
+
+            <label>Alat Medis &amp; Komunikasi (HT)</label>
+            <input id="opKomunikasi" value="Alat medis lengkap, HT & radio berfungsi normal" required>
+
             <label>Catatan / Kendala</label>
-            <textarea id="opCatatan" rows="2" placeholder="Opsional"></textarea>
+            <textarea id="opCatatan" rows="2" placeholder="Catatan tambahan atau kendala operasional (opsional)"></textarea>
+
             <button type="submit" class="btn">Kirim Laporan Operan</button>
           </form>
           <div id="operanMsg"></div>
         </div>
+
         <div class="panel">
-          <h2>Riwayat Operan Terbaru</h2>
+          <h2>Riwayat Operan Shift</h2>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Waktu</th><th>Shift</th><th>Dari → Ke</th><th>Status</th></tr></thead>
-              <tbody id="tbOperan"><tr><td colspan="4">Memuat...</td></tr></tbody>
+              <thead><tr><th>Waktu</th><th>Shift</th><th>Dari → Ke</th><th>Ringkasan Unit</th><th>Status</th></tr></thead>
+              <tbody id="tbOperan"><tr><td colspan="5">Memuat...</td></tr></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- TAB 3: JADWAL SHIFT -->
-      <div id="tab-jadwal" class="hidden">
+      <div id="tab-jadwal" class="page-tab hidden">
         <div class="panel">
           <h2>🕒 Jadwal Shift Saya</h2>
           <div class="table-wrap">
@@ -511,43 +557,57 @@
       </div>
 
       <!-- TAB 4: RIWAYAT PRESENSI -->
-      <div id="tab-riwayat" class="hidden">
+      <div id="tab-riwayat" class="page-tab hidden">
         <div class="panel">
           <h2>📋 Riwayat Presensi Saya</h2>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Status</th></tr></thead>
-              <tbody id="tbRiwayat"><tr><td colspan="4">Memuat...</td></tr></tbody>
+              <thead><tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Foto</th></tr></thead>
+              <tbody id="tbRiwayat"><tr><td colspan="5">Memuat...</td></tr></tbody>
             </table>
           </div>
         </div>
       </div>
 
       <!-- TAB 5: PENGAJUAN CUTI / IZIN -->
-      <div id="tab-pengajuan" class="hidden">
+      <div id="tab-pengajuan" class="page-tab hidden">
         <div class="panel">
           <h2>📝 Pengajuan Cuti / Izin Sakit / Dinas Luar</h2>
           <form id="formPengajuan">
-            <label>Jenis Pengajuan</label>
-            <select id="pgJenis">
-              <option value="CUTI">CUTI</option>
-              <option value="IZIN SAKIT">IZIN SAKIT</option>
-              <option value="DINAS LUAR">DINAS LUAR</option>
-            </select>
-            <label>Tanggal Mulai</label>
-            <input id="pgMulai" type="date" required>
-            <label>Tanggal Selesai</label>
-            <input id="pgSelesai" type="date" required>
+            <div class="row-3">
+              <div>
+                <label>Jenis Pengajuan</label>
+                <select id="pgJenis">
+                  <option value="CUTI">CUTI</option>
+                  <option value="IZIN SAKIT">IZIN SAKIT</option>
+                  <option value="DINAS LUAR">DINAS LUAR</option>
+                </select>
+              </div>
+              <div><label>Tanggal Mulai</label><input id="pgMulai" type="date" required></div>
+              <div><label>Tanggal Selesai</label><input id="pgSelesai" type="date" required></div>
+            </div>
             <label>Alasan</label>
-            <textarea id="pgAlasan" rows="2" required></textarea>
+            <textarea id="pgAlasan" rows="2" placeholder="Tuliskan alasan pengajuan..." required></textarea>
+            <label>File Bukti / Surat Keterangan (Opsional)</label>
+            <input id="pgBukti" type="file" accept="image/*,.pdf">
             <button type="submit" class="btn">Kirim Pengajuan</button>
           </form>
           <div id="pengajuanMsg"></div>
         </div>
+
+        <div class="panel">
+          <h2>Riwayat Pengajuan Saya</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Jenis</th><th>Periode</th><th>Alasan</th><th>Status</th></tr></thead>
+              <tbody id="tbPengajuanSaya"><tr><td colspan="4">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
       <!-- TAB 6: PROFIL -->
-      <div id="tab-profil" class="hidden">
+      <div id="tab-profil" class="page-tab hidden">
         <div class="panel">
           <h2>👤 Profil Personel</h2>
           <p id="profilInfo" style="color:var(--text-muted); white-space:pre-line;"></p>
@@ -555,11 +615,114 @@
         </div>
       </div>
 
-      <!-- TAB 7: ADMIN -->
-      <div id="tab-admin" class="hidden">
+      <!-- ADMIN 1: KELOLA PETUGAS -->
+      <div id="tab-admin-petugas" class="page-tab hidden">
         <div class="panel">
-          <h2>🛡️ Ringkasan Administrator</h2>
-          <div id="adminStats" style="color:var(--text-muted);">Memuat data...</div>
+          <h2>👥 Tambah Petugas Baru</h2>
+          <form id="formTambahPetugas">
+            <div class="row-2">
+              <div><label>NIP / NIK</label><input id="ptNik" placeholder="Nomor induk" required></div>
+              <div><label>Nama Lengkap</label><input id="ptNama" placeholder="Nama petugas" required></div>
+            </div>
+            <div class="row-3">
+              <div><label>Jabatan</label><input id="ptJabatan" placeholder="Perawat / Driver / Admin" required></div>
+              <div><label>Pendidikan</label><input id="ptPendidikan" placeholder="D3 / S1 / SMA" value="-"></div>
+              <div><label>No. HP / WA</label><input id="ptHp" placeholder="08..."></div>
+            </div>
+            <div class="row-3">
+              <div><label>Username</label><input id="ptUsername" placeholder="username_login" required></div>
+              <div><label>Password Awal</label><input id="ptPassword" type="password" placeholder="Minimal 6 karakter" required></div>
+              <div>
+                <label>Role</label>
+                <select id="ptRole">
+                  <option value="PETUGAS">PETUGAS</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div><label>Jatah Cuti Tahunan</label><input id="ptCuti" type="number" min="0" value="12" required></div>
+              <div><label>Alamat</label><input id="ptAlamat" placeholder="Alamat domisili"></div>
+            </div>
+            <button type="submit" class="btn btn-green">Simpan Petugas Baru</button>
+          </form>
+          <div id="adminPetugasMsg"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Daftar Petugas PSC 119</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama</th><th>Username</th><th>Jabatan</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tbAdminPetugas"><tr><td colspan="6">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN 2: KELOLA JADWAL -->
+      <div id="tab-admin-jadwal" class="page-tab hidden">
+        <div class="panel">
+          <h2>📅 Input Jadwal Shift Petugas</h2>
+          <form id="formTambahJadwal">
+            <div class="row-2">
+              <div>
+                <label>Pilih Petugas</label>
+                <select id="jdwPetugas" required></select>
+              </div>
+              <div>
+                <label>Tanggal</label>
+                <input id="jdwTanggal" type="date" required>
+              </div>
+            </div>
+            <div class="row-3">
+              <div>
+                <label>Shift</label>
+                <select id="jdwShift" onchange="autoJamShift()">
+                  <option value="OFFICE">OFFICE (08:00 - 16:00)</option>
+                  <option value="PAGI">PAGI (07:00 - 14:00)</option>
+                  <option value="SIANG">SIANG (14:00 - 21:00)</option>
+                  <option value="MALAM">MALAM (21:00 - 07:00)</option>
+                </select>
+              </div>
+              <div><label>Jam Mulai</label><input id="jdwMulai" type="time" value="08:00" required></div>
+              <div><label>Jam Selesai</label><input id="jdwSelesai" type="time" value="16:00" required></div>
+            </div>
+            <button type="submit" class="btn btn-blue">Simpan Jadwal</button>
+          </form>
+          <div id="adminJadwalMsg"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Jadwal Terbaru (30 Baris)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Petugas</th><th>Shift</th><th>Jam</th><th>Aksi</th></tr></thead>
+              <tbody id="tbAdminJadwal"><tr><td colspan="5">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN 3: REKAP & APPROVAL PENGAJUAN -->
+      <div id="tab-admin-rekap" class="page-tab hidden">
+        <div class="panel">
+          <h2>📊 Ringkasan &amp; Persetujuan Pengajuan</h2>
+          <div id="adminStats" style="margin-bottom:14px; color:var(--text-muted);">Memuat...</div>
+          <h3>Pengajuan Cuti / Izin / Dinas Luar</h3>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table>
+              <thead><tr><th>Petugas</th><th>Jenis</th><th>Periode</th><th>Alasan</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tbAdminPengajuan"><tr><td colspan="6">Memuat...</td></tr></tbody>
+            </table>
+          </div>
+          <h3>Log Presensi Terbaru</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tanggal</th><th>Petugas</th><th>Masuk</th><th>Pulang</th><th>Status</th></tr></thead>
+              <tbody id="tbAdminPresensi"><tr><td colspan="5">Memuat...</td></tr></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </main>
@@ -568,19 +731,16 @@
     <nav class="bottom-nav">
       <button class="bnav-btn active" data-tab="beranda" onclick="gantiTab('beranda')"><span class="ico">🏠</span><span>Beranda</span></button>
       <button class="bnav-btn" data-tab="operan" onclick="gantiTab('operan')"><span class="ico">⇄</span><span>Operan</span></button>
-      <button class="bnav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')"><span class="ico">📋</span><span>Tugas</span></button>
-      <button class="bnav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')"><span class="ico">🕒</span><span>Riwayat</span></button>
+      <button class="bnav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')"><span class="ico">🕒</span><span>Jadwal</span></button>
+      <button class="bnav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')"><span class="ico">📋</span><span>Riwayat</span></button>
       <button class="bnav-btn" data-tab="profil" onclick="gantiTab('profil')"><span class="ico">👤</span><span>Profil</span></button>
     </nav>
   </section>
 
 <script>
-// =========================================================
-// KONFIGURASI SUPABASE (GANTI DENGAN KREDENSIAL ANDA)
-// =========================================================
 const SUPABASE_URL = 'https://gzoohnykklyrdyijwpfg.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_fe3TaximCSS8eY4qi6FmUw_zjBUqscw';
-const sb = window.supabase.createClient(https://gzoohnykklyrdyijwpfg.supabase.co, sb_publishable_fe3TaximCSS8eY4qi6FmUw_zjBUqscw);
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const GPS_CONFIG = {
   LAT: -7.192521673390558,
@@ -588,6 +748,14 @@ const GPS_CONFIG = {
   RADIUS_METER: 100,
   TOLERANSI_MENIT: 10
 };
+
+const UNIT_AMBULANS = [
+  'AMB-01 (AGD 01)',
+  'AMB-02 (AGD 02)',
+  'AMB-03 (Transport 03)',
+  'AMB-04 (Evakuasi 04)',
+  'AMB-05 (Cadangan 05)'
+];
 
 let currentUser = null;
 let currentJadwal = null;
@@ -611,7 +779,7 @@ function hitungJarakGPS(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-async function sha256Iter(password, salt, iter = 1000) {
+async function sha256Iter(password, salt, iter = 10000) {
   const enc = new TextEncoder();
   let hashStr = salt + ':' + password;
   for (let i = 0; i < iter; i++) {
@@ -621,7 +789,28 @@ async function sha256Iter(password, salt, iter = 1000) {
   return hashStr;
 }
 
-// ===== JAM REAL-TIME =====
+function renderFleetChecklist() {
+  el('fleetChecklist').innerHTML = UNIT_AMBULANS.map((u, idx) => `
+    <div class="fleet-box">
+      <strong>${u}</strong>
+      <select id="fleet_${idx}" style="margin-top:4px; padding:6px; font-size:11px;">
+        <option value="${u}: Siap / Baik">Siap / Baik</option>
+        <option value="${u}: BBM Kurang">BBM Kurang</option>
+        <option value="${u}: Perlu Cek Alat">Perlu Cek Alat</option>
+        <option value="${u}: Dalam Perbaikan">Dalam Perbaikan</option>
+      </select>
+    </div>
+  `).join('');
+}
+
+function autoJamShift() {
+  const s = el('jdwShift').value;
+  if (s === 'OFFICE') { el('jdwMulai').value = '08:00'; el('jdwSelesai').value = '16:00'; }
+  if (s === 'PAGI')   { el('jdwMulai').value = '07:00'; el('jdwSelesai').value = '14:00'; }
+  if (s === 'SIANG')  { el('jdwMulai').value = '14:00'; el('jdwSelesai').value = '21:00'; }
+  if (s === 'MALAM')  { el('jdwMulai').value = '21:00'; el('jdwSelesai').value = '07:00'; }
+}
+
 function startClock() {
   const tick = () => {
     const now = new Date();
@@ -634,7 +823,6 @@ function startClock() {
   setInterval(tick, 1000);
 }
 
-// ===== GPS TRACKING =====
 function cekLokasi() {
   if (!navigator.geolocation) {
     el('gpsText').textContent = 'Browser tidak mendukung GPS.';
@@ -656,45 +844,53 @@ function cekLokasi() {
   }, { enableHighAccuracy: true });
 }
 
-// ===== NAVIGASI TAB =====
 function gantiTab(tab) {
-  ['beranda', 'operan', 'jadwal', 'riwayat', 'pengajuan', 'profil', 'admin'].forEach(t => {
-    const sec = el('tab-' + t);
-    if (sec) sec.classList.toggle('hidden', t !== tab);
-  });
+  document.querySelectorAll('.page-tab').forEach(sec => sec.classList.add('hidden'));
+  const target = el('tab-' + tab);
+  if (target) target.classList.remove('hidden');
+
   document.querySelectorAll('[data-tab]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tab);
   });
+
   if (tab === 'operan') muatOperan();
   if (tab === 'jadwal') muatJadwal();
   if (tab === 'riwayat') muatRiwayat();
-  if (tab === 'admin') muatAdmin();
+  if (tab === 'pengajuan') muatPengajuanSaya();
+  if (tab === 'admin-petugas') muatAdminPetugas();
+  if (tab === 'admin-jadwal') muatAdminJadwal();
+  if (tab === 'admin-rekap') muatAdminRekap();
 }
 
 // ===== LOGIN & LOGOUT =====
 el('formLogin').addEventListener('submit', async e => {
   e.preventDefault();
-  const u = el('loginUser').value.trim();
-  const p = el('loginPass').value;
+  e.stopPropagation();
+  const u = (el('loginUser').value || '').trim().toLowerCase();
+  const p = el('loginPass').value || '';
   el('btnLogin').disabled = true;
   el('btnLogin').textContent = 'Memeriksa...';
+  showMsg('loginMsg', 'Menghubungkan ke Supabase...', true);
 
   try {
-    const { data, error } = await sb.from('petugas').select('*').ilike('username', u).single();
-    if (error || !data) throw new Error('Username tidak ditemukan.');
+    const { data: rows, error } = await sb.from('petugas').select('*').eq('username', u).limit(1);
+    if (error) throw new Error('Koneksi/Query gagal: ' + error.message);
+    const data = rows && rows[0];
+    if (!data) throw new Error('Username tidak ditemukan.');
     if (String(data.status).toUpperCase() !== 'AKTIF') throw new Error('Akun tidak aktif.');
 
-    // Catatan: Untuk akun baru di Supabase, disarankan memakai hash standar yang sama atau Supabase Auth
-    if (data.password_hash !== p) {
-      const hashed = await sha256Iter(p, data.salt, 10000);
-      if (hashed !== data.password_hash) throw new Error('Password tidak sesuai.');
-    }
+    const cocokPolos = data.password_hash === p;
+    const cocok10k = (await sha256Iter(p, data.salt || '', 10000)) === data.password_hash;
+    const cocok1k = (await sha256Iter(p, data.salt || '', 1000)) === data.password_hash;
+
+    if (!cocokPolos && !cocok10k && !cocok1k) throw new Error('Password tidak sesuai.');
 
     currentUser = data;
     localStorage.setItem('psc119_user', JSON.stringify(data));
-    masukDashboard();
+    showMsg('loginMsg', '', true);
+    await masukDashboard();
   } catch (err) {
-    showMsg('loginMsg', err.message, false);
+    showMsg('loginMsg', err.message || 'Gagal login.', false);
   } finally {
     el('btnLogin').disabled = false;
     el('btnLogin').textContent = 'Masuk Sistem';
@@ -717,22 +913,34 @@ async function masukDashboard() {
   el('badgeRoleTop').textContent = currentUser.role;
   if (currentUser.foto_profil) el('heroAvatar').src = currentUser.foto_profil;
   el('profilInfo').textContent = `Nama: ${currentUser.nama}\nNIP/NIK: ${currentUser.nik}\nJabatan: ${currentUser.jabatan || '-'}\nPendidikan: ${currentUser.pendidikan || '-'}\nRole: ${currentUser.role}\nJatah Cuti: ${currentUser.jatah_cuti} hari`;
-  if (currentUser.role === 'ADMIN') el('sideAdminBtn').classList.remove('hidden');
+
+  if (String(currentUser.role).toUpperCase() === 'ADMIN') {
+    el('adminNavGroup').classList.remove('hidden');
+  } else {
+    el('adminNavGroup').classList.add('hidden');
+  }
+
+  renderFleetChecklist();
   startClock();
   cekLokasi();
   await muatStatusBeranda();
 }
 
+// ===== BERANDA & PRESENSI =====
 async function muatStatusBeranda() {
   const today = new Date().toISOString().slice(0, 10);
-  const { data: jdw } = await sb.from('jadwal').select('*').eq('id_petugas', currentUser.id).eq('tanggal', today).maybeSingle();
+  const { data: jdwRows } = await sb.from('jadwal').select('*').eq('id_petugas', currentUser.id).eq('tanggal', today).limit(1);
+  const jdw = jdwRows && jdwRows[0] ? jdwRows[0] : null;
   currentJadwal = jdw;
   el('heroShiftBadge').textContent = jdw ? `● SHIFT ${jdw.shift}: ${jdw.jam_mulai || '-'} - ${jdw.jam_selesai || '-'}` : '● Tidak ada jadwal hari ini';
 
+  statusHariIni = { sudahMasuk: false, sudahPulang: false };
   if (jdw) {
-    const { data: prs } = await sb.from('presensi').select('*').eq('id_petugas', currentUser.id).eq('id_jadwal', jdw.id).maybeSingle();
+    const { data: prsRows } = await sb.from('presensi').select('*').eq('id_petugas', currentUser.id).eq('id_jadwal', jdw.id).limit(1);
+    const prs = prsRows && prsRows[0] ? prsRows[0] : null;
     statusHariIni = { sudahMasuk: !!(prs && prs.jam_masuk), sudahPulang: !!(prs && prs.jam_pulang) };
   }
+
   const ring = el('btnRingPresensi');
   if (statusHariIni.sudahMasuk && !statusHariIni.sudahPulang) {
     ring.classList.add('mode-pulang');
@@ -808,25 +1016,40 @@ el('kameraPresensi').addEventListener('change', async e => {
 // ===== OPERAN SHIFT =====
 el('formOperan').addEventListener('submit', async e => {
   e.preventDefault();
+  const unitStatus = UNIT_AMBULANS.map((_, idx) => el('fleet_' + idx).value).join(' | ');
   const { error } = await sb.from('operan_shift').insert({
     petugas_menyerahkan: currentUser.nama,
     petugas_menerima: el('opPenerima').value.trim(),
     shift: el('opShift').value,
-    kondisi_ambulans: el('opAmbulans').value.trim(),
+    unit_ambulans: unitStatus,
+    kondisi_ambulans: unitStatus,
+    alat_medis: el('opKomunikasi').value.trim(),
     alat_komunikasi: el('opKomunikasi').value.trim(),
+    jumlah_panggilan: Number(el('opPanggilan').value || 0),
+    jumlah_kasus: Number(el('opKasus').value || 0),
+    jumlah_rujukan: Number(el('opRujukan').value || 0),
     catatan_kendala: el('opCatatan').value.trim()
   });
   if (error) return showMsg('operanMsg', error.message, false);
-  showMsg('operanMsg', 'Laporan operan berhasil disimpan.', true);
+  showMsg('operanMsg', 'Laporan operan shift & 5 unit ambulans tersimpan.', true);
   e.target.reset();
   muatOperan();
 });
 
 async function muatOperan() {
   const { data } = await sb.from('operan_shift').select('*').order('waktu_laporan', { ascending: false }).limit(20);
-  el('tbOperan').innerHTML = (data || []).map(r => `<tr><td>${r.waktu_laporan.slice(0, 16).replace('T', ' ')}</td><td>${r.shift}</td><td>${r.petugas_menyerahkan} → ${r.petugas_menerima}</td><td>${r.status_konfirmasi}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada data.</td></tr>';
+  el('tbOperan').innerHTML = (data || []).map(r => `
+    <tr>
+      <td>${String(r.waktu_laporan || '').slice(0, 16).replace('T', ' ')}</td>
+      <td><span class="pill">${r.shift}</span></td>
+      <td>${r.petugas_menyerahkan} → ${r.petugas_menerima}</td>
+      <td>${r.unit_ambulans || r.kondisi_ambulans || '-'}</td>
+      <td><span class="pill warn">${r.status_konfirmasi}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">Belum ada data operan.</td></tr>';
 }
 
+// ===== JADWAL & RIWAYAT =====
 async function muatJadwal() {
   const { data } = await sb.from('jadwal').select('*').eq('id_petugas', currentUser.id).order('tanggal', { ascending: false }).limit(31);
   el('tbJadwal').innerHTML = (data || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.shift}</td><td>${r.jam_mulai || '-'} - ${r.jam_selesai || '-'}</td><td>${r.status}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada jadwal.</td></tr>';
@@ -834,36 +1057,206 @@ async function muatJadwal() {
 
 async function muatRiwayat() {
   const { data } = await sb.from('presensi').select('*').eq('id_petugas', currentUser.id).order('tanggal', { ascending: false }).limit(30);
-  el('tbRiwayat').innerHTML = (data || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.jam_masuk ? r.jam_masuk.slice(11, 16) : '-'}</td><td>${r.jam_pulang || '-'}</td><td>${r.status}</td></tr>`).join('') || '<tr><td colspan="4">Belum ada riwayat.</td></tr>';
+  el('tbRiwayat').innerHTML = (data || []).map(r => `
+    <tr>
+      <td>${r.tanggal}</td>
+      <td>${r.jam_masuk ? String(r.jam_masuk).slice(11, 16) : '-'}</td>
+      <td>${r.jam_pulang || '-'}</td>
+      <td><span class="pill ok">${r.status}</span></td>
+      <td>${r.foto_masuk ? `<a href="${r.foto_masuk}" target="_blank" style="color:var(--accent-blue)">Lihat</a>` : '-'}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">Belum ada riwayat presensi.</td></tr>';
 }
 
+// ===== PENGAJUAN CUTI / IZIN =====
 el('formPengajuan').addEventListener('submit', async e => {
   e.preventDefault();
-  const { error } = await sb.from('pengajuan').insert({
-    id_petugas: currentUser.id,
-    nama_petugas: currentUser.nama,
-    jenis_pengajuan: el('pgJenis').value,
-    tanggal_mulai: el('pgMulai').value,
-    tanggal_selesai: el('pgSelesai').value,
-    alasan: el('pgAlasan').value.trim()
-  });
-  if (error) return showMsg('pengajuanMsg', error.message, false);
-  showMsg('pengajuanMsg', 'Pengajuan berhasil dikirim.', true);
-  e.target.reset();
+  try {
+    let urlBukti = '';
+    const file = el('pgBukti').files[0];
+    if (file) {
+      const path = `pengajuan/${currentUser.id}_${Date.now()}_${file.name}`;
+      const { error: upErr } = await sb.storage.from('psc119-media').upload(path, file);
+      if (upErr) throw upErr;
+      urlBukti = sb.storage.from('psc119-media').getPublicUrl(path).data.publicUrl;
+    }
+
+    const { error } = await sb.from('pengajuan').insert({
+      id_petugas: currentUser.id,
+      nama_petugas: currentUser.nama,
+      jenis_pengajuan: el('pgJenis').value,
+      tanggal_mulai: el('pgMulai').value,
+      tanggal_selesai: el('pgSelesai').value,
+      alasan: el('pgAlasan').value.trim(),
+      url_bukti: urlBukti
+    });
+    if (error) throw error;
+    showMsg('pengajuanMsg', 'Pengajuan berhasil dikirim.', true);
+    e.target.reset();
+    muatPengajuanSaya();
+  } catch (err) {
+    showMsg('pengajuanMsg', err.message, false);
+  }
 });
 
-async function muatAdmin() {
+async function muatPengajuanSaya() {
+  const { data } = await sb.from('pengajuan').select('*').eq('id_petugas', currentUser.id).order('tanggal_pengajuan', { ascending: false }).limit(20);
+  el('tbPengajuanSaya').innerHTML = (data || []).map(r => `
+    <tr>
+      <td>${r.jenis_pengajuan}</td>
+      <td>${r.tanggal_mulai} s/d ${r.tanggal_selesai}</td>
+      <td>${r.alasan || '-'}</td>
+      <td><span class="pill ${r.status === 'DISETUJUI' ? 'ok' : r.status === 'DITOLAK' ? 'bad' : 'warn'}">${r.status}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="4">Belum ada pengajuan.</td></tr>';
+}
+
+// ===== ADMIN: KELOLA PETUGAS =====
+el('formTambahPetugas').addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    const username = el('ptUsername').value.trim().toLowerCase();
+    const passRaw = el('ptPassword').value;
+    const salt = Math.random().toString(36).slice(2, 10);
+    const passwordHash = await sha256Iter(passRaw, salt, 10000);
+
+    const { error } = await sb.from('petugas').insert({
+      nik: el('ptNik').value.trim(),
+      nama: el('ptNama').value.trim(),
+      jabatan: el('ptJabatan').value.trim(),
+      pendidikan: el('ptPendidikan').value.trim() || '-',
+      hp: el('ptHp').value.trim(),
+      username,
+      password_hash: passwordHash,
+      salt,
+      role: el('ptRole').value,
+      status: 'AKTIF',
+      jatah_cuti: Number(el('ptCuti').value || 12),
+      alamat: el('ptAlamat').value.trim()
+    });
+    if (error) throw error;
+    showMsg('adminPetugasMsg', `Petugas "${username}" berhasil ditambahkan.`, true);
+    e.target.reset();
+    muatAdminPetugas();
+  } catch (err) {
+    showMsg('adminPetugasMsg', err.message, false);
+  }
+});
+
+async function muatAdminPetugas() {
+  const { data } = await sb.from('petugas').select('*').order('created_at', { ascending: false });
+  el('tbAdminPetugas').innerHTML = (data || []).map(p => `
+    <tr>
+      <td><b>${p.nama}</b><br><span style="color:var(--text-muted)">${p.nik}</span></td>
+      <td>${p.username}</td>
+      <td>${p.jabatan || '-'}</td>
+      <td><span class="pill">${p.role}</span></td>
+      <td><span class="pill ${p.status === 'AKTIF' ? 'ok' : 'bad'}">${p.status}</span></td>
+      <td>
+        <button class="btn btn-secondary btn-sm" onclick="toggleStatusPetugas('${p.id}', '${p.status}')">
+          ${p.status === 'AKTIF' ? 'Nonaktifkan' : 'Aktifkan'}
+        </button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6">Belum ada petugas.</td></tr>';
+}
+
+async function toggleStatusPetugas(id, statusSaatIni) {
+  const nextStatus = statusSaatIni === 'AKTIF' ? 'NONAKTIF' : 'AKTIF';
+  await sb.from('petugas').update({ status: nextStatus }).eq('id', id);
+  muatAdminPetugas();
+}
+
+// ===== ADMIN: KELOLA JADWAL =====
+async function muatAdminJadwal() {
+  const { data: petugasList } = await sb.from('petugas').select('id, nama').eq('status', 'AKTIF').order('nama');
+  el('jdwPetugas').innerHTML = (petugasList || []).map(p => `<option value="${p.id}" data-nama="${p.nama}">${p.nama}</option>`).join('');
+  if (!el('jdwTanggal').value) el('jdwTanggal').value = new Date().toISOString().slice(0, 10);
+
+  const { data: jdwList } = await sb.from('jadwal').select('*').order('tanggal', { ascending: false }).limit(30);
+  el('tbAdminJadwal').innerHTML = (jdwList || []).map(j => `
+    <tr>
+      <td>${j.tanggal}</td>
+      <td>${j.nama_petugas || j.id_petugas}</td>
+      <td><span class="pill">${j.shift}</span></td>
+      <td>${j.jam_mulai || '-'} - ${j.jam_selesai || '-'}</td>
+      <td><button class="btn btn-sm" onclick="hapusJadwal('${j.id}')">Hapus</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">Belum ada jadwal.</td></tr>';
+}
+
+el('formTambahJadwal').addEventListener('submit', async e => {
+  e.preventDefault();
+  const sel = el('jdwPetugas');
+  const namaPetugas = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].dataset.nama : '';
+  const { error } = await sb.from('jadwal').upsert({
+    id_petugas: sel.value,
+    nama_petugas: namaPetugas,
+    tanggal: el('jdwTanggal').value,
+    shift: el('jdwShift').value,
+    jam_mulai: el('jdwMulai').value,
+    jam_selesai: el('jdwSelesai').value,
+    status: 'BERTUGAS'
+  }, { onConflict: 'id_petugas,tanggal' });
+
+  if (error) return showMsg('adminJadwalMsg', error.message, false);
+  showMsg('adminJadwalMsg', 'Jadwal berhasil disimpan.', true);
+  muatAdminJadwal();
+});
+
+async function hapusJadwal(id) {
+  await sb.from('jadwal').delete().eq('id', id);
+  muatAdminJadwal();
+}
+
+// ===== ADMIN: REKAP & APPROVAL =====
+async function muatAdminRekap() {
   const { count: cPt } = await sb.from('petugas').select('*', { count: 'exact', head: true });
   const today = new Date().toISOString().slice(0, 10);
   const { count: cPr } = await sb.from('presensi').select('*', { count: 'exact', head: true }).eq('tanggal', today);
   el('adminStats').innerHTML = `Total Personel: <b>${cPt || 0}</b> • Hadir Hari Ini: <b>${cPr || 0}</b>`;
+
+  const { data: pgj } = await sb.from('pengajuan').select('*').order('tanggal_pengajuan', { ascending: false }).limit(25);
+  el('tbAdminPengajuan').innerHTML = (pgj || []).map(r => `
+    <tr>
+      <td>${r.nama_petugas || '-'}</td>
+      <td>${r.jenis_pengajuan}</td>
+      <td>${r.tanggal_mulai} s/d ${r.tanggal_selesai}</td>
+      <td>${r.alasan || '-'}</td>
+      <td><span class="pill ${r.status === 'DISETUJUI' ? 'ok' : r.status === 'DITOLAK' ? 'bad' : 'warn'}">${r.status}</span></td>
+      <td>
+        <button class="btn btn-green btn-sm" onclick="ubahStatusPengajuan('${r.id}', 'DISETUJUI')">Setuju</button>
+        <button class="btn btn-sm" onclick="ubahStatusPengajuan('${r.id}', 'DITOLAK')">Tolak</button>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6">Belum ada pengajuan.</td></tr>';
+
+  const { data: prs } = await sb.from('presensi').select('*, petugas(nama)').order('tanggal', { ascending: false }).limit(25);
+  el('tbAdminPresensi').innerHTML = (prs || []).map(r => `
+    <tr>
+      <td>${r.tanggal}</td>
+      <td>${r.petugas ? r.petugas.nama : r.id_petugas}</td>
+      <td>${r.jam_masuk ? String(r.jam_masuk).slice(11, 16) : '-'}</td>
+      <td>${r.jam_pulang || '-'}</td>
+      <td><span class="pill ok">${r.status}</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">Belum ada data presensi.</td></tr>';
+}
+
+async function ubahStatusPengajuan(id, statusBaru) {
+  await sb.from('pengajuan').update({ status: statusBaru }).eq('id', id);
+  muatAdminRekap();
 }
 
 // Auto-login jika sesi tersimpan
 const saved = localStorage.getItem('psc119_user');
 if (saved) {
-  currentUser = JSON.parse(saved);
-  masukDashboard();
+  try {
+    currentUser = JSON.parse(saved);
+    if (currentUser && currentUser.id) masukDashboard();
+  } catch (_) {
+    localStorage.removeItem('psc119_user');
+  }
 }
 </script>
 </body>
