@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>PSC 119 Garut — Tactical Presensi</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
     :root {
@@ -348,16 +348,16 @@
       <h1 id="loginTitle">PSC 119 GARUT</h1>
       <p id="loginSubtitle">SISTEM PRESENSI &amp; DISPATCH TIM AMBULANS</p>
 
-      <div class="role-switch">
+      <div class="role-switch" role="group" aria-label="Pilih Role Login">
         <button type="button" id="roleBtnPetugas" class="role-opt active" onclick="pilihRoleLogin('PETUGAS')">PETUGAS</button>
         <button type="button" id="roleBtnAdmin" class="role-opt" onclick="pilihRoleLogin('ADMIN')">ADMIN</button>
       </div>
       <input type="hidden" id="loginRole" value="PETUGAS">
 
-      <form id="formLogin">
-        <label>Username</label>
+      <form id="formLogin" autocomplete="on">
+        <label for="loginUser">Username</label>
         <input id="loginUser" type="text" placeholder="Masukkan username" required>
-        <label>Password</label>
+        <label for="loginPass">Password</label>
         <input id="loginPass" type="password" placeholder="Masukkan password" required>
         <button id="btnLogin" type="submit" class="btn">Masuk Sebagai PETUGAS</button>
       </form>
@@ -378,23 +378,23 @@
         </div>
         <nav class="nav-list">
           <div class="nav-section-label">Menu Utama</div>
-          <button class="nav-btn active" data-tab="beranda" onclick="gantiTab('beranda')">🏠 Beranda</button>
-          <button class="nav-btn" data-tab="operan" data-petugas-only="true" onclick="gantiTab('operan')">⇄ Operan Shift</button>
-          <button class="nav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')">🕒 Jadwal Shift</button>
-          <button class="nav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')">📋 Riwayat Presensi</button>
-          <button class="nav-btn" data-tab="pengajuan" onclick="gantiTab('pengajuan')">📝 Pengajuan Cuti / Izin</button>
-          <button class="nav-btn" data-tab="profil" onclick="gantiTab('profil')">👤 Profil</button>
+          <button type="button" class="nav-btn active" data-tab="beranda" onclick="gantiTab('beranda')">🏠 Beranda</button>
+          <button type="button" class="nav-btn" data-tab="operan" data-petugas-only="true" onclick="gantiTab('operan')">⇄ Operan Shift</button>
+          <button type="button" class="nav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')">🕒 Jadwal Shift</button>
+          <button type="button" class="nav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')">📋 Riwayat Presensi</button>
+          <button type="button" class="nav-btn" data-tab="pengajuan" onclick="gantiTab('pengajuan')">📝 Pengajuan Cuti / Izin</button>
+          <button type="button" class="nav-btn" data-tab="profil" onclick="gantiTab('profil')">👤 Profil</button>
 
           <div id="adminNavGroup" class="hidden">
             <div class="nav-section-label">Administrator</div>
-            <button class="nav-btn" data-tab="admin-petugas" onclick="gantiTab('admin-petugas')">👥 Kelola Petugas</button>
-            <button class="nav-btn" data-tab="admin-jadwal" onclick="gantiTab('admin-jadwal')">📅 Kelola Jadwal</button>
-            <button class="nav-btn" data-tab="admin-rekap" onclick="gantiTab('admin-rekap')">📊 Rekap &amp; Approval</button>
-            <button class="nav-btn" data-tab="admin-pengaturan" onclick="gantiTab('admin-pengaturan')">⚙️ Ambulans &amp; Aturan</button>
+            <button type="button" class="nav-btn" data-tab="admin-petugas" onclick="gantiTab('admin-petugas')">👥 Kelola Petugas</button>
+            <button type="button" class="nav-btn" data-tab="admin-jadwal" onclick="gantiTab('admin-jadwal')">📅 Kelola Jadwal</button>
+            <button type="button" class="nav-btn" data-tab="admin-rekap" onclick="gantiTab('admin-rekap')">📊 Rekap &amp; Approval</button>
+            <button type="button" class="nav-btn" data-tab="admin-pengaturan" onclick="gantiTab('admin-pengaturan')">⚙️ Ambulans &amp; Aturan</button>
           </div>
         </nav>
       </div>
-      <button class="btn btn-secondary" onclick="logout()">↪ Keluar</button>
+      <button type="button" class="btn btn-secondary" onclick="logout()">↪ Keluar</button>
     </aside>
 
     <main class="main-area">
@@ -560,8 +560,7 @@
         <div class="panel">
           <h2>📝 Pengajuan Cuti / Izin Sakit / Dinas Luar</h2>
           <p style="color:var(--text-muted); font-size:12px; margin-top:-6px;">
-            • Cuti maksimal <b>H-1</b> (tidak bisa hari H), otomatis ditolak jika bentrok dengan pengajuan cuti pegawai lain, dan mengurangi sisa cuti tahunan setelah <b>disetujui Admin</b>.<br>
-            • Jatah cuti tahunan direset otomatis setiap awal tahun (sisa cuti tahun lalu hangus/tidak terbawa ke tahun depan).<br>
+            • Cuti maksimal pengajuan <b>H-1</b></b>.<br>
             • Izin Sakit &amp; Dinas Luar <b>wajib</b> menyertakan foto/file bukti.
           </p>
           <form id="formPengajuan">
@@ -569,7 +568,7 @@
               <div>
                 <label>Jenis Pengajuan</label>
                 <select id="pgJenis" onchange="updateFormPengajuan()">
-                  <option value="CUTI">CUTI (Maks H-1)</option>
+                  <option value="CUTI">CUTI</option>
                   <option value="IZIN SAKIT">IZIN SAKIT (Wajib Bukti)</option>
                   <option value="DINAS LUAR">DINAS LUAR (Wajib Bukti)</option>
                 </select>
@@ -606,7 +605,7 @@
           <input id="inputFotoProfil" type="file" accept="image/*" capture="user">
           <button type="button" class="btn btn-blue" onclick="simpanFotoProfil()">Simpan Foto Profil &amp; Wajah Acuan</button>
           <div id="profilMsg"></div>
-          <button class="btn btn-secondary" onclick="logout()">↪ Keluar dari Akun</button>
+          <button type="button" class="btn btn-secondary" onclick="logout()">↪ Keluar dari Akun</button>
         </div>
 
         <div id="panelFotoInstansiAdmin" class="panel hidden">
@@ -740,8 +739,6 @@
         <div class="panel">
           <h2>📅 Kelola Jadwal Shift (1 Bulan Penuh)</h2>
           <p style="color:var(--text-muted); font-size:12px; margin-top:-6px;">
-            • <b>OFFICE (Admin)</b>: otomatis <b>LIBUR</b> pada hari Sabtu, Minggu, dan tanggal Libur Nasional.<br>
-            • <b>Jadwal 12 Jam (Petugas)</b>: otomatis pola <b>2x Pagi → 2x Malam → 2x Libur (PPMMLL)</b> saat isi otomatis 1 bulan penuh.
           </p>
           <form id="formTambahJadwal">
             <div class="row-3">
@@ -903,18 +900,28 @@
     </main>
 
     <nav class="bottom-nav">
-      <button class="bnav-btn active" data-tab="beranda" onclick="gantiTab('beranda')"><span class="ico">🏠</span><span>Beranda</span></button>
-      <button class="bnav-btn" data-tab="operan" data-petugas-only="true" onclick="gantiTab('operan')"><span class="ico">⇄</span><span>Operan</span></button>
-      <button class="bnav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')"><span class="ico">🕒</span><span>Jadwal</span></button>
-      <button class="bnav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')"><span class="ico">📋</span><span>Riwayat</span></button>
-      <button class="bnav-btn" data-tab="profil" onclick="gantiTab('profil')"><span class="ico">👤</span><span>Profil</span></button>
+      <button type="button" class="bnav-btn active" data-tab="beranda" onclick="gantiTab('beranda')"><span class="ico">🏠</span><span>Beranda</span></button>
+      <button type="button" class="bnav-btn" data-tab="operan" data-petugas-only="true" onclick="gantiTab('operan')"><span class="ico">⇄</span><span>Operan</span></button>
+      <button type="button" class="bnav-btn" data-tab="jadwal" onclick="gantiTab('jadwal')"><span class="ico">🕒</span><span>Jadwal</span></button>
+      <button type="button" class="bnav-btn" data-tab="riwayat" onclick="gantiTab('riwayat')"><span class="ico">📋</span><span>Riwayat</span></button>
+      <button type="button" class="bnav-btn" data-tab="profil" onclick="gantiTab('profil')"><span class="ico">👤</span><span>Profil</span></button>
     </nav>
   </section>
 
 <script>
 const SUPABASE_URL = 'https://gzoohnykklyrdyijwpfg.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_fe3TaximCSS8eY4qi6FmUw_zjBUqscw';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const el = id => document.getElementById(id);
+
+function getSupabaseClient() {
+  if (window.__psc119Sb) return window.__psc119Sb;
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+    throw new Error('Library Supabase belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+  }
+  window.__psc119Sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return window.__psc119Sb;
+}
 
 const GPS_CONFIG = {
   LAT: -7.192521673390558,
@@ -941,8 +948,6 @@ let daftarAmbulans = [];
 let daftarPetugasAdmin = [];
 let daftarPengajuanAdmin = [];
 let faceModelsLoaded = false;
-
-const el = id => document.getElementById(id);
 
 function isAdminUser() {
   return !!(currentUser && String(currentUser.role).toUpperCase() === 'ADMIN');
@@ -972,8 +977,24 @@ function hitungHariCuti(tglMulai, tglSelesai) {
   return Math.max(1, diff);
 }
 
-async sinkronkanJatahCutiTahunan(petugasObj) {
+function renderHeroDanProfil() {
+  if (!currentUser) return;
+  el('heroNama').textContent = currentUser.nama || 'Personel PSC 119';
+  el('heroJabatan').textContent = `${currentUser.jabatan || 'Tim Ambulans'} • ${currentUser.pendidikan || '-'}`;
+  el('badgeRoleTop').textContent = `${currentUser.role} • TOLERANSI ${GPS_CONFIG.TOLERANSI_MENIT}m`;
+  if (currentUser.foto_profil) el('heroAvatar').src = currentUser.foto_profil;
+
+  const ttl = `${currentUser.tempat_lahir || '-'}, ${currentUser.tanggal_lahir || '-'}`;
+  const wil = [currentUser.alamat, currentUser.desa, currentUser.kecamatan, currentUser.kabupaten, currentUser.provinsi].filter(Boolean).join(', ');
+  const kuotaTahunan = currentUser.jatah_cuti_tahunan ?? currentUser.jatah_cuti ?? 12;
+  const tahunAktif = currentUser.tahun_jatah_cuti || new Date().getFullYear();
+  el('profilInfo').textContent =
+    `Nama: ${currentUser.nama}\nNIP/NIK: ${currentUser.nik}\nTTL: ${ttl}\nJabatan: ${currentUser.jabatan || '-'}\nPendidikan: ${currentUser.pendidikan || '-'}\nAlamat: ${wil || '-'}\nRole: ${currentUser.role}\nSisa Cuti Tahun ${tahunAktif}: ${currentUser.jatah_cuti} hari (Kuota Tahunan: ${kuotaTahunan} hari, reset otomatis tiap awal tahun)\nFoto Wajah Acuan: ${currentUser.foto_profil ? 'Sudah Terpasang' : 'Belum Diunggah (Wajib Diunggah)'}`;
+}
+
+async function sinkronkanJatahCutiTahunan(petugasObj) {
   if (!petugasObj || !petugasObj.id) return petugasObj;
+  const sb = getSupabaseClient();
   const tahunSekarang = new Date().getFullYear();
   const kuotaTahunan = Number(petugasObj.jatah_cuti_tahunan ?? petugasObj.jatah_cuti ?? 12);
   const tahunTerakhir = Number(petugasObj.tahun_jatah_cuti || 0);
@@ -1001,6 +1022,21 @@ async sinkronkanJatahCutiTahunan(petugasObj) {
   return petugasObj;
 }
 
+async function segarkanProfilAktif() {
+  if (!currentUser || !currentUser.id) return null;
+  try {
+    const sb = getSupabaseClient();
+    const { data, error } = await sb.from('petugas').select('*').eq('id', currentUser.id).limit(1);
+    if (error || !data || !data[0]) return currentUser;
+    currentUser = await sinkronkanJatahCutiTahunan(data[0]);
+    localStorage.setItem('psc119_user', JSON.stringify(currentUser));
+    renderHeroDanProfil();
+    return currentUser;
+  } catch (_) {
+    return currentUser;
+  }
+}
+
 function hitungJarakGPS(lat1, lon1, lat2, lon2) {
   const R = 6371000;
   const toRad = n => n * Math.PI / 180;
@@ -1021,15 +1057,20 @@ async function sha256Iter(password, salt, iter = 10000) {
 }
 
 async function muatAppSettings() {
-  const { data } = await sb.from('app_settings').select('*');
-  if (data && data.length) {
-    data.forEach(row => { appSettings[row.key] = row.value; });
+  try {
+    const sb = getSupabaseClient();
+    const { data } = await sb.from('app_settings').select('*');
+    if (data && data.length) {
+      data.forEach(row => { appSettings[row.key] = row.value; });
+    }
+    const tol = Number(appSettings.toleransi_menit_terlambat);
+    if (!Number.isNaN(tol) && tol >= 0) GPS_CONFIG.TOLERANSI_MENIT = tol;
+    const rad = Number(appSettings.gps_radius_meter);
+    if (!Number.isNaN(rad) && rad > 0 && rad <= 100) GPS_CONFIG.RADIUS_METER = rad;
+    terapkanBrandingInstansi();
+  } catch (_) {
+    terapkanBrandingInstansi();
   }
-  const tol = Number(appSettings.toleransi_menit_terlambat);
-  if (!Number.isNaN(tol) && tol >= 0) GPS_CONFIG.TOLERANSI_MENIT = tol;
-  const rad = Number(appSettings.gps_radius_meter);
-  if (!Number.isNaN(rad) && rad > 0 && rad <= 100) GPS_CONFIG.RADIUS_METER = rad;
-  terapkanBrandingInstansi();
 }
 
 function terapkanBrandingInstansi() {
@@ -1046,10 +1087,12 @@ function terapkanBrandingInstansi() {
 }
 
 function pilihRoleLogin(role) {
-  el('loginRole').value = role;
-  el('roleBtnPetugas').classList.toggle('active', role === 'PETUGAS');
-  el('roleBtnAdmin').classList.toggle('active', role === 'ADMIN');
-  el('btnLogin').textContent = `Masuk Sebagai ${role}`;
+  const normalizedRole = String(role || 'PETUGAS').toUpperCase() === 'ADMIN' ? 'ADMIN' : 'PETUGAS';
+  el('loginRole').value = normalizedRole;
+  el('roleBtnPetugas').classList.toggle('active', normalizedRole === 'PETUGAS');
+  el('roleBtnAdmin').classList.toggle('active', normalizedRole === 'ADMIN');
+  el('btnLogin').textContent = `Masuk Sebagai ${normalizedRole}`;
+  showMsg('loginMsg', '', true);
 }
 
 el('formLogin').addEventListener('submit', async e => {
@@ -1057,13 +1100,14 @@ el('formLogin').addEventListener('submit', async e => {
   e.stopPropagation();
   const u = (el('loginUser').value || '').trim().toLowerCase();
   const p = el('loginPass').value || '';
-  const selectedRole = el('loginRole').value;
+  const selectedRole = (el('loginRole').value || 'PETUGAS').toUpperCase();
 
   el('btnLogin').disabled = true;
   el('btnLogin').textContent = 'Memeriksa...';
   showMsg('loginMsg', `Menghubungkan sebagai ${selectedRole}...`, true);
 
   try {
+    const sb = getSupabaseClient();
     const { data: rows, error } = await sb.from('petugas').select('*').eq('username', u).limit(1);
     if (error) throw new Error('Koneksi/Query gagal: ' + error.message);
     const data = rows && rows[0];
@@ -1096,6 +1140,7 @@ function logout() {
   el('screenApp').classList.add('hidden');
   el('screenLogin').classList.remove('hidden');
   el('formLogin').reset();
+  pilihRoleLogin('PETUGAS');
 }
 
 function terapkanVisibilitasRole() {
@@ -1110,27 +1155,13 @@ function terapkanVisibilitasRole() {
   }
 }
 
-function renderProfilInfo() {
-  const ttl = `${currentUser.tempat_lahir || '-'}, ${currentUser.tanggal_lahir || '-'}`;
-  const wil = [currentUser.alamat, currentUser.desa, currentUser.kecamatan, currentUser.kabupaten, currentUser.provinsi].filter(Boolean).join(', ');
-  const kuotaTahunan = currentUser.jatah_cuti_tahunan ?? currentUser.jatah_cuti ?? 12;
-  const tahunAktif = currentUser.tahun_jatah_cuti || new Date().getFullYear();
-  el('profilInfo').textContent =
-    `Nama: ${currentUser.nama}\nNIP/NIK: ${currentUser.nik}\nTTL: ${ttl}\nJabatan: ${currentUser.jabatan || '-'}\nPendidikan: ${currentUser.pendidikan || '-'}\nAlamat: ${wil || '-'}\nRole: ${currentUser.role}\nSisa Cuti Tahun ${tahunAktif}: ${currentUser.jatah_cuti} hari (Kuota Tahunan: ${kuotaTahunan} hari, reset otomatis tiap awal tahun)\nFoto Wajah Acuan: ${currentUser.foto_profil ? 'Sudah Terpasang' : 'Belum Diunggah (Wajib Diunggah)'}`;
-}
-
 async function masukDashboard() {
   await muatAppSettings();
-  currentUser = await sinkronkanJatahCutiTahunan(currentUser);
+  await segarkanProfilAktif();
   el('screenLogin').classList.add('hidden');
   el('screenApp').classList.remove('hidden');
 
-  el('heroNama').textContent = currentUser.nama;
-  el('heroJabatan').textContent = `${currentUser.jabatan || 'Tim Ambulans'} • ${currentUser.pendidikan || '-'}`;
-  el('badgeRoleTop').textContent = `${currentUser.role} • TOLERANSI ${GPS_CONFIG.TOLERANSI_MENIT}m`;
-  if (currentUser.foto_profil) el('heroAvatar').src = currentUser.foto_profil;
-
-  renderProfilInfo();
+  renderHeroDanProfil();
   terapkanVisibilitasRole();
   gantiTab('beranda');
 
@@ -1161,6 +1192,7 @@ function gantiTab(tab) {
   if (tab === 'jadwal') muatJadwal();
   if (tab === 'riwayat') muatRiwayat();
   if (tab === 'pengajuan') { updateFormPengajuan(); muatPengajuanSaya(); }
+  if (tab === 'profil') { segarkanProfilAktif(); }
   if (tab === 'admin-petugas') { loadProvinsi(); muatAdminPetugas(); }
   if (tab === 'admin-jadwal') muatAdminJadwal();
   if (tab === 'admin-rekap') muatAdminRekap();
@@ -1242,6 +1274,8 @@ function euclideanDistance(a, b) {
 }
 
 async function muatStatusBeranda() {
+  await segarkanProfilAktif();
+  const sb = getSupabaseClient();
   const today = getTodayStr();
   const yesterdayDate = new Date();
   yesterdayDate.setDate(yesterdayDate.getDate() - 1);
@@ -1360,6 +1394,7 @@ el('kameraPresensi').addEventListener('change', async e => {
   showMsg('presensiMsg', 'Memverifikasi GPS, kecocokan wajah, & mengunggah foto...', true);
 
   try {
+    const sb = getSupabaseClient();
     if (!lastPos) throw new Error('Lokasi GPS belum tersedia. Aktifkan GPS lalu coba lagi.');
     const jarak = hitungJarakGPS(GPS_CONFIG.LAT, GPS_CONFIG.LNG, lastPos.latitude, lastPos.longitude);
     if (jarak > GPS_CONFIG.RADIUS_METER) {
@@ -1419,6 +1454,7 @@ el('kameraPresensi').addEventListener('change', async e => {
 });
 
 async function muatAmbulans() {
+  const sb = getSupabaseClient();
   const { data } = await sb.from('ambulans').select('*').order('id');
   daftarAmbulans = data || [];
   const aktifUnits = daftarAmbulans.filter(u => u.tersedia !== false);
@@ -1441,6 +1477,7 @@ async function muatAmbulans() {
 }
 
 async function muatDaftarPetugasDropdown() {
+  const sb = getSupabaseClient();
   const { data } = await sb.from('petugas').select('id, nama, jabatan').eq('status', 'AKTIF').order('nama', { ascending: true });
   el('opPenerima').innerHTML = (data || [])
     .filter(p => p.id !== currentUser.id)
@@ -1451,6 +1488,7 @@ async function muatDaftarPetugasDropdown() {
 el('formOperan').addEventListener('submit', async e => {
   e.preventDefault();
   if (isAdminUser()) return;
+  const sb = getSupabaseClient();
   const aktifUnits = daftarAmbulans.filter(u => u.tersedia !== false);
   const unitStatus = aktifUnits.map((_, idx) => el('fleet_' + idx) ? el('fleet_' + idx).value : '').filter(Boolean).join(' | ');
 
@@ -1474,6 +1512,7 @@ el('formOperan').addEventListener('submit', async e => {
 });
 
 async function muatOperan() {
+  const sb = getSupabaseClient();
   const { data } = await sb.from('operan_shift').select('*').order('waktu_laporan', { ascending: false }).limit(25);
   el('tbOperan').innerHTML = (data || []).map(r => `
     <tr>
@@ -1487,6 +1526,7 @@ async function muatOperan() {
 }
 
 async function muatJadwal() {
+  const sb = getSupabaseClient();
   const bln = el('filterBulanJadwal').value || getCurrentMonthStr();
   const startDate = `${bln}-01`;
   const [y, m] = bln.split('-').map(Number);
@@ -1512,6 +1552,7 @@ async function muatJadwal() {
 }
 
 async function muatRiwayat() {
+  const sb = getSupabaseClient();
   const today = getTodayStr();
   const { data: jdwList } = await sb.from('jadwal').select('*').eq('id_petugas', currentUser.id).lte('tanggal', today).order('tanggal', { ascending: false }).limit(30);
   const { data: prsList } = await sb.from('presensi').select('*').eq('id_petugas', currentUser.id).lte('tanggal', today).order('tanggal', { ascending: false }).limit(30);
@@ -1554,6 +1595,7 @@ function updateFormPengajuan() {
 el('formPengajuan').addEventListener('submit', async e => {
   e.preventDefault();
   try {
+    const sb = getSupabaseClient();
     currentUser = await sinkronkanJatahCutiTahunan(currentUser);
     const jenis = el('pgJenis').value;
     const mulai = el('pgMulai').value;
@@ -1622,6 +1664,7 @@ el('formPengajuan').addEventListener('submit', async e => {
 });
 
 async function muatPengajuanSaya() {
+  const sb = getSupabaseClient();
   const { data } = await sb.from('pengajuan').select('*').eq('id_petugas', currentUser.id).order('tanggal_pengajuan', { ascending: false }).limit(20);
   el('tbPengajuanSaya').innerHTML = (data || []).map(r => `
     <tr>
@@ -1639,6 +1682,7 @@ async function simpanFotoProfil() {
   if (!file) return showMsg('profilMsg', 'Pilih foto terlebih dahulu.', false);
   showMsg('profilMsg', 'Mengunggah foto profil & mengekstrak data wajah...', true);
   try {
+    const sb = getSupabaseClient();
     const path = `profil/${currentUser.id}_${Date.now()}.jpg`;
     const { error: upErr } = await sb.storage.from('psc119-media').upload(path, file);
     if (upErr) throw upErr;
@@ -1653,8 +1697,7 @@ async function simpanFotoProfil() {
 
     currentUser = { ...currentUser, ...payload };
     localStorage.setItem('psc119_user', JSON.stringify(currentUser));
-    el('heroAvatar').src = url;
-    renderProfilInfo();
+    renderHeroDanProfil();
     showMsg('profilMsg', 'Foto profil & acuan wajah berhasil disimpan.', true);
   } catch (err) {
     showMsg('profilMsg', err.message, false);
@@ -1665,6 +1708,7 @@ async function simpanMediaInstansi() {
   if (!isAdminUser()) return;
   showMsg('instansiMsg', 'Menyimpan media instansi...', true);
   try {
+    const sb = getSupabaseClient();
     const logoFile = el('inputLogoInstansi').files[0];
     const fotoFile = el('inputFotoInstansi').files[0];
     const updates = [];
@@ -1796,6 +1840,7 @@ function batalEditPetugas() {
 el('formTambahPetugas').addEventListener('submit', async e => {
   e.preventDefault();
   try {
+    const sb = getSupabaseClient();
     const editId = el('ptEditId').value.trim();
     const username = el('ptUsername').value.trim().toLowerCase();
     const rawPass = el('ptPassword').value;
@@ -1845,6 +1890,10 @@ el('formTambahPetugas').addEventListener('submit', async e => {
         error = resFb.error;
       }
       if (error) throw error;
+      if (currentUser && String(currentUser.id) === String(editId)) {
+        await segarkanProfilAktif();
+        terapkanVisibilitasRole();
+      }
       showMsg('adminPetugasMsg', `Data petugas "${payload.nama}" berhasil diperbarui.`, true);
       batalEditPetugas();
     } else {
@@ -1874,6 +1923,7 @@ el('formTambahPetugas').addEventListener('submit', async e => {
 });
 
 async function muatAdminPetugas() {
+  const sb = getSupabaseClient();
   const { data } = await sb.from('petugas').select('*').order('nama', { ascending: true });
   const tahunSekarang = new Date().getFullYear();
   const synced = [];
@@ -1919,6 +1969,7 @@ function renderDaftarPetugasFiltered() {
 }
 
 async function toggleStatusPetugas(id, statusSaatIni) {
+  const sb = getSupabaseClient();
   await sb.from('petugas').update({ status: statusSaatIni === 'AKTIF' ? 'NONAKTIF' : 'AKTIF' }).eq('id', id);
   muatAdminPetugas();
 }
@@ -1957,6 +2008,7 @@ function getLiburNasionalSet() {
 }
 
 async function muatAdminJadwal() {
+  const sb = getSupabaseClient();
   const { data: petugasList } = await sb.from('petugas').select('id, nama, role').eq('status', 'AKTIF').order('nama', { ascending: true });
   el('jdwPetugas').innerHTML = (petugasList || []).map(p => `<option value="${p.id}" data-nama="${p.nama}" data-role="${String(p.role || 'PETUGAS').toUpperCase()}">${p.nama} (${p.role || 'PETUGAS'})</option>`).join('');
   if (!el('jdwTanggal').value) el('jdwTanggal').value = getTodayStr();
@@ -1995,6 +2047,7 @@ function pilihEditJadwal(idPetugas, tanggal, shift, mulai, selesai) {
 
 el('formTambahJadwal').addEventListener('submit', async e => {
   e.preventDefault();
+  const sb = getSupabaseClient();
   const sel = el('jdwPetugas');
   const opt = sel.options[sel.selectedIndex];
   const namaPetugas = opt ? opt.dataset.nama : '';
@@ -2021,6 +2074,7 @@ el('formTambahJadwal').addEventListener('submit', async e => {
 });
 
 async function generateJadwalBulananOtomatis() {
+  const sb = getSupabaseClient();
   const sel = el('jdwPetugas');
   if (!sel.value) return showMsg('adminJadwalMsg', 'Pilih petugas terlebih dahulu.', false);
   const opt = sel.options[sel.selectedIndex];
@@ -2118,11 +2172,13 @@ async function generateJadwalBulananOtomatis() {
 }
 
 async function hapusJadwal(id) {
+  const sb = getSupabaseClient();
   await sb.from('jadwal').delete().eq('id', id);
   muatAdminJadwal();
 }
 
 async function muatAdminRekap() {
+  const sb = getSupabaseClient();
   const today = getTodayStr();
   const { data: allPetugas } = await sb.from('petugas').select('*').eq('status', 'AKTIF');
   const { data: todayJdw } = await sb.from('jadwal').select('*').eq('tanggal', today);
@@ -2181,6 +2237,7 @@ async function muatAdminRekap() {
 }
 
 async function ubahStatusPengajuan(id, statusBaru) {
+  const sb = getSupabaseClient();
   const item = daftarPengajuanAdmin.find(x => String(x.id) === String(id));
   if (!item) return;
 
@@ -2206,7 +2263,7 @@ async function ubahStatusPengajuan(id, statusBaru) {
         if (currentUser && String(currentUser.id) === String(pt.id)) {
           currentUser = { ...currentUser, jatah_cuti: sisaBaru };
           localStorage.setItem('psc119_user', JSON.stringify(currentUser));
-          renderProfilInfo();
+          renderHeroDanProfil();
         }
       }
     }
@@ -2228,6 +2285,7 @@ function downloadCSV(filename, rows) {
 }
 
 async function exportRekapJadwalBulanan() {
+  const sb = getSupabaseClient();
   const bln = el('bulanRekapExport').value || getCurrentMonthStr();
   const [y, m] = bln.split('-').map(Number);
   const lastDay = new Date(y, m, 0).getDate();
@@ -2238,6 +2296,7 @@ async function exportRekapJadwalBulanan() {
 }
 
 async function exportRekapOperanBulanan() {
+  const sb = getSupabaseClient();
   const bln = el('bulanRekapExport').value || getCurrentMonthStr();
   const [y, m] = bln.split('-').map(Number);
   const lastDay = new Date(y, m, 0).getDate();
@@ -2258,6 +2317,7 @@ async function muatAdminPengaturan() {
 
 el('formAturanPresensi').addEventListener('submit', async e => {
   e.preventDefault();
+  const sb = getSupabaseClient();
   const tol = Math.max(0, Number(el('cfgToleransi').value || 10));
   const rad = Math.min(100, Math.max(10, Number(el('cfgRadius').value || 100)));
 
@@ -2301,6 +2361,7 @@ function batalEditAmbulans() {
 
 el('formTambahAmbulans').addEventListener('submit', async e => {
   e.preventDefault();
+  const sb = getSupabaseClient();
   const editId = el('ambEditId').value.trim();
   const namaUnit = el('ambNama').value.trim();
   const tipeAmb = el('ambTipe').value;
@@ -2373,6 +2434,7 @@ function renderTabelAmbulansAdmin() {
 }
 
 async function toggleAmbulans(id, tersediaSaatIni) {
+  const sb = getSupabaseClient();
   const next = !tersediaSaatIni;
   await sb.from('ambulans').update({ tersedia: next, status: next ? 'TERSEDIA' : 'TIDAK TERSEDIA' }).eq('id', id);
   await muatAmbulans();
@@ -2380,21 +2442,28 @@ async function toggleAmbulans(id, tersediaSaatIni) {
 }
 
 async function hapusAmbulans(id) {
+  const sb = getSupabaseClient();
   await sb.from('ambulans').delete().eq('id', id);
   await muatAmbulans();
   renderTabelAmbulansAdmin();
 }
 
-muatAppSettings();
-const saved = localStorage.getItem('psc119_user');
-if (saved) {
-  try {
-    currentUser = JSON.parse(saved);
-    if (currentUser && currentUser.id) masukDashboard();
-  } catch (_) {
-    localStorage.removeItem('psc119_user');
+(async function initApp() {
+  pilihRoleLogin('PETUGAS');
+  await muatAppSettings();
+  const saved = localStorage.getItem('psc119_user');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed && parsed.id) {
+        currentUser = parsed;
+        await masukDashboard();
+      }
+    } catch (_) {
+      localStorage.removeItem('psc119_user');
+    }
   }
-}
+})();
 </script>
 </body>
 </html>
